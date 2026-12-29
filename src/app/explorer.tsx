@@ -2,7 +2,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { Button, Card, Input } from "pixel-retroui";
 import {
   type Pokemon,
@@ -60,11 +66,13 @@ function Entry({
   saved,
   onFavorite,
   preview,
+  index,
 }: {
   item: Pokemon;
   saved: boolean;
   onFavorite: () => void;
   preview: () => void;
+  index: number;
 }) {
   return (
     <Card
@@ -72,6 +80,7 @@ function Entry({
       borderColor={ink}
       shadowColor={ink}
       className={`panel dex-card type-${item.types[0]}`}
+      style={{ "--card-index": index } as CSSProperties}
     >
       <article>
         <div className="stage">
@@ -295,6 +304,7 @@ export default function Explorer() {
                 saved={favoriteSet.has(item.id)}
                 onFavorite={() => toggleFavorite(item.id)}
                 preview={() => setSelected(i)}
+                index={i}
               />
             ))}
           </div>
