@@ -56,6 +56,8 @@ export function VariantList({ entries }: { entries: Variant[] }) {
                 <Image
                   width={112}
                   height={112}
+                  loading="lazy"
+                  decoding="async"
                   src={variantPixelPath(item)}
                   alt={item.zhName}
                   className="pixel-art"

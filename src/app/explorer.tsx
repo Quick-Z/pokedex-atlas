@@ -29,7 +29,7 @@ import { Dialog } from "@/lib/dialog";
 const QuickView = dynamic(() => import("./quick-view"), {
   loading: () => <p className="loading">读取档案中…</p>,
 });
-const batch = 40;
+const batch = 24;
 
 function results({
   query,
@@ -101,8 +101,10 @@ function Entry({
             aria-haspopup="dialog"
           >
             <Image
-              width={475}
-              height={475}
+              width={180}
+              height={180}
+              loading="lazy"
+              decoding="async"
               className="artwork pixel-art"
               src={pokemonPixelPath(item)}
               alt={item.zhName + " " + item.name}

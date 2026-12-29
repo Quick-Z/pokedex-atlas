@@ -120,6 +120,7 @@ body .random {height:46px} .card-copy .badges{max-width:100%;flex-wrap:wrap}
 .reset {color:#9a343b;text-decoration:underline;font-weight:600;font-size:14px}
 .deck {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:27px 25px;margin:0 4px}
 body .dex-card {transition:transform .16s,filter .16s}
+.dex-card {content-visibility:auto;contain-intrinsic-size:230px}
 .stage,.entry-visual,.mini-art {
   position:relative;isolation:isolate;background-color:var(--tint,#eee8e2);
   background-image:radial-gradient(var(--dot,#28255118) .85px,transparent 1px);

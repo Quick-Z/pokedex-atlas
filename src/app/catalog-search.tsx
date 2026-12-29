@@ -112,6 +112,8 @@ export default function CatalogSearch({ entries, kind }: Props) {
                     <Image
                       width={112}
                       height={112}
+                      loading="lazy"
+                      decoding="async"
                       src={entryImage(item)}
                       alt={item.zhName}
                       className="pixel-art"

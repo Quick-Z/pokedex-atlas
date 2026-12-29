@@ -988,6 +988,9 @@ body .data-block.panel {
   --card-delay: calc(min(var(--card-index, 0), 11) * 45ms);
   animation: gba-card-in 0.48s steps(4, end) var(--card-delay) both;
 }
+.dex-card:nth-child(n + 13) {
+  animation: none;
+}
 .dex-card:focus-within,
 .dex-card.is-selected {
   outline: 3px solid #315be4;
@@ -1043,7 +1046,7 @@ dialog.dialog[open] > .modal {
     animation: none;
   }
 }
-.pixel-art { image-rendering: pixelated; }
+.pixel-art { image-rendering: pixelated; image-rendering: crisp-edges; }
 .dex-card .pixel-art { transition: transform .16s steps(2,end), filter .16s steps(2,end); }
 .dex-card:hover .pixel-art { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 6px 0 #29204622); }
 .variant-visuals .pixel-art { image-rendering: pixelated; }
