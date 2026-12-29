@@ -1,12 +1,16 @@
 "use client";
 
+import { Button } from "pixel-retroui";
+import { ink, Pixel } from "./pixels";
 import { useSyncExternalStore } from "react";
 
 const key = "pokemon-dex-favorites";
 const listeners = new Set<() => void>();
 let memory: string | undefined;
+let storageBlocked = false;
 
 function read() {
+  if (storageBlocked) return memory ?? "[]";
   try {
     return localStorage.getItem(key) ?? "[]";
   } catch {
@@ -43,7 +47,7 @@ export function useFavorites() {
     try {
       localStorage.setItem(key, memory);
     } catch {
-      /* Storage may be blocked. */
+      storageBlocked = true;
     }
     listeners.forEach((notify) => notify());
   }
@@ -54,23 +58,10 @@ export function Favorite({ id }: { id: number }) {
   const { favoriteSet, toggleFavorite } = useFavorites();
   const saved = favoriteSet.has(id);
   return (
-    <button
-      className={`profile-favorite ${saved ? "is-favorite" : ""}`}
-      aria-pressed={saved}
-      onClick={() => toggleFavorite(id)}
-    >
-      <svg
-        aria-hidden="true"
-        width="18"
-        height="18"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        fill="none"
-        viewBox="0 0 24 24"
-      >
-        <path d="M20.8 8.8c0 5.3-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z" />
-      </svg>
+    <Button bg={saved?"#ffd9dc":"#ffdb60"} borderColor={ink} shadow={saved?"#d7929b":"#de9d3b"} className="pixel-button profile-favorite"
+      aria-pressed={saved} onClick={() => toggleFavorite(id)}>
+      <Pixel name="heart" filled={saved} size={19} />
       {saved ? "已收藏" : "加入收藏"}
-    </button>
+    </Button>
   );
 }

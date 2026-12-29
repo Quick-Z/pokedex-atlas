@@ -1,3 +1,5 @@
+import {Card,ProgressBar} from "pixel-retroui";
+import {ink, Pixel, TypeMark} from "@/lib/pixels";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -61,8 +63,8 @@ function Matchups({ item }: { item: Pokemon }) {
     factor: damage(item.types, type),
   }));
   return (
-    <section className="data-block">
-      <h2>属性弱点与抗性</h2>
+    <Card bg="#fffefa" borderColor={ink} shadowColor={ink} className="panel data-block">
+      <h2><Pixel name="stone" />属性弱点与抗性</h2>
       {[[4, 2], [0.5, 0.25], [0]].map((group, i) => {
         const matches = factors
           .filter((f) => group.includes(f.factor))
@@ -77,9 +79,9 @@ function Matchups({ item }: { item: Pokemon }) {
                       prefetch={false}
                       key={type}
                       href={typePath(type)}
-                      className={`type-pill type-${type}`}
+                      className={`badge type-${type}`}
                     >
-                      {typeLabels[type]} ×{factor}
+                      <TypeMark type={type}/>{typeLabels[type]} ×{factor}
                     </Link>
                   ))
                 : "无"}
@@ -91,7 +93,7 @@ function Matchups({ item }: { item: Pokemon }) {
         以默认形态受到的招式伤害为准。未列出的属性为 1
         倍，特性、道具和场地效果另计。
       </p>
-    </section>
+    </Card>
   );
 }
 
@@ -137,9 +139,9 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
         ]}
       />
       <article>
-        <header className="entry-head">
+        <Card className="panel entry-head" bg="#fffefa" borderColor={ink} shadowColor={ink}>
           <div className={`entry-visual type-${item.types[0]}`}>
-            <span className="detail-grid-lines" />
+
             <Image
               preload
               width={475}
@@ -164,10 +166,10 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
                 <Link
                   prefetch={false}
                   href={typePath(type)}
-                  className={`type-pill type-${type}`}
+                  className={`badge type-${type}`}
                   key={type}
                 >
-                  {typeLabels[type]}属性
+                  <TypeMark type={type}/>{typeLabels[type]}属性
                 </Link>
               ))}
             </div>
@@ -195,28 +197,32 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
             </dl>
             <Favorite id={item.id} />
           </div>
-        </header>
+        </Card>
         <div className="battle">
-          <section className="data-block">
+          <Card bg="#fffefa" borderColor={ink} shadowColor={ink} className="panel data-block">
             <h2>
-              种族值 <span>合计 {total}</span>
+              <Pixel name="layers" />种族值 <span>合计 {total}</span>
             </h2>
             {stats.map((name, index) => (
               <div className="stat-line" key={name}>
                 <span>{name}</span>
                 <strong>{info.stats[index]}</strong>
-                <div aria-hidden="true">
-                  <i style={{ width: (info.stats[index] / 255) * 100 + "%" }} />
+                <div className="stat-meter" aria-hidden="true">
+                  <ProgressBar
+                    size="sm" className="meter" borderColor={ink}
+                    color={["#7bcf74","#ff875c","#ffdb58","#82b9ff","#ba92ee","#f77a9b"][index]}
+                    progress={info.stats[index] / 255 * 100}
+                  />
                 </div>
               </div>
             ))}
             <p>{highlight}</p>
-          </section>
+          </Card>
           <Matchups item={item} />
         </div>
         {related.length > 0 && (
           <section className="related">
-            <h2>进化关系</h2>
+            <h2><Pixel name="arrow"/>进化关系</h2>
             <p>
               {parent && `进化前为${parent.zhName}。`}
               {children.length > 0 &&

@@ -1,3 +1,5 @@
+import {Card} from "pixel-retroui";
+import {ink, Pixel, TypeMark} from "./pixels";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +26,7 @@ export function Directory({ current }: { current?: string }) {
   return (
     <nav className="directory" aria-label="图鉴分类">
       <section id="generations">
-        <h2>按世代浏览</h2>
+        <h2><Pixel name="layers"/>按世代浏览</h2>
         <div>
           {generations.map(({ id, name, region }) => (
             <Link
@@ -40,7 +42,7 @@ export function Directory({ current }: { current?: string }) {
         </div>
       </section>
       <section id="types">
-        <h2>按属性浏览</h2>
+        <h2><Pixel name="stone"/>按属性浏览</h2>
         <div>
           {types.map((type) => (
             <Link
@@ -50,7 +52,7 @@ export function Directory({ current }: { current?: string }) {
               className={`type-${type}`}
               aria-current={current === typePath(type) ? "page" : undefined}
             >
-              {typeName(type)}
+              <TypeMark type={type}/>{typeName(type)}
             </Link>
           ))}
         </div>
@@ -65,12 +67,14 @@ export function SpeciesList({ entries }: { entries: Pokemon[] }) {
       {entries.map((item) => (
         <li key={item.id}>
           <Link href={speciesPath(item)} prefetch={false}>
-            <Image width={76} height={76} src={item.image} alt={item.zhName} />
+          <Card className={`panel mini-card type-${item.types[0]}`} bg="#fffefa" borderColor={ink} shadowColor={ink}>
+            <div className="mini-art"><Image width={112} height={112} src={item.image} alt={item.zhName} /></div>
             <span>
               <small>{number(item.id)}</small>
               <strong>{item.zhName}</strong>
               <span lang="en">{item.name}</span>
             </span>
+            </Card>
           </Link>
         </li>
       ))}
@@ -148,8 +152,8 @@ export function Catalog({
           </h1>
           <p>{description}</p>
         </div>
-        <Link prefetch={false} href="/#dex" className="profile-button">
-          搜索全国图鉴
+        <Link prefetch={false} href="/#dex" className="pixel-link">
+          <Pixel name="search" size={16}/> 搜索全国图鉴
         </Link>
       </header>
       <SpeciesList entries={entries} />
