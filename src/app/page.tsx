@@ -116,10 +116,24 @@ export default function Home() {
     }
   });
   const [showFilters, setShowFilters] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
 
   useEffect(() => {
     window.localStorage.setItem("pokemon-dex-favorites", JSON.stringify(favorites));
   }, [favorites]);
+
+  useEffect(() => {
+    if (!showProfile) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowProfile(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [showProfile]);
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -222,12 +236,24 @@ export default function Home() {
             <div className="detail-types">{currentSelected.types.map((item) => <span className={typeClass(item)} key={item}>{typeLabels[item] ?? item}</span>)}</div>
             <div className="detail-rule" />
             <div className="detail-meta"><div><span>所属世代</span><strong>第 {currentSelected.generation} 世代 · {generationNames[currentSelected.generation]}</strong></div><div><span>全国编号</span><strong>{formatNumber(currentSelected.id)}</strong></div><div><span>图鉴状态</span><strong className="verified"><i /> 已收录</strong></div></div>
-            <button className="profile-button" onClick={() => setSelected(currentSelected)}>查看完整档案 <Icon name="arrow" size={17} /></button>
+            <button className="profile-button" onClick={() => setShowProfile(true)}>查看完整档案 <Icon name="arrow" size={17} /></button>
           </aside>
         </div>
       </section>
 
       <footer id="about" className="site-footer"><div className="footer-brand"><span className="brand-mark"><span /><span /><span /></span><span><strong>POKÉDEX</strong><em>ATLAS</em></span></div><p>为每一次出发，保留一份清晰的图鉴。</p><div className="footer-credit">图像与名称 © Nintendo / Creatures / GAME FREAK · 数据整理自 PokéAPI</div></footer>
+
+      {showProfile && <div className="profile-overlay" role="presentation" onClick={() => setShowProfile(false)}>
+        <section className="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="profile-title" onClick={(event) => event.stopPropagation()}>
+          <div className="profile-drawer-head"><div><span className="eyebrow">COMPLETE PROFILE</span><h3>完整图鉴档案</h3></div><button className="drawer-close" onClick={() => setShowProfile(false)} aria-label="关闭完整档案"><Icon name="close" size={19} /></button></div>
+          <div className="profile-drawer-content">
+            <div className="profile-drawer-art"><div className="detail-grid-lines" /><img src={currentSelected.image} alt={currentSelected.zhName} /><span>{formatNumber(currentSelected.id)}</span></div>
+            <div className="profile-drawer-summary"><span className="profile-drawer-kicker">{currentSelected.name}</span><h4 id="profile-title">{currentSelected.zhName}</h4><p>全国图鉴第 {currentSelected.id} 号 · 第 {currentSelected.generation} 世代 · {generationNames[currentSelected.generation]}</p><div className="detail-types">{currentSelected.types.map((item) => <span className={typeClass(item)} key={item}>{typeLabels[item] ?? item}</span>)}</div></div>
+          </div>
+          <div className="profile-facts"><div><span>全国编号</span><strong>{formatNumber(currentSelected.id)}</strong></div><div><span>所属世代</span><strong>第 {currentSelected.generation} 世代 · {generationNames[currentSelected.generation]}</strong></div><div><span>属性</span><strong>{currentSelected.types.map((item) => typeLabels[item] ?? item).join(" / ")}</strong></div><div><span>图鉴状态</span><strong className="verified"><i /> 已收录</strong></div></div>
+          <div className="profile-drawer-footer"><button className={`profile-favorite ${selectedIsFavorite ? "is-favorite" : ""}`} onClick={() => toggleFavorite(currentSelected.id)}><Icon name="heart" size={17} /> {selectedIsFavorite ? "已收藏" : "加入收藏"}</button><span>按 Esc 或点击外部区域关闭</span></div>
+        </section>
+      </div>}
     </main>
   );
 }
