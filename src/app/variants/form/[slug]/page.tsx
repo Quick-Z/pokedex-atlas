@@ -2,7 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import variants from "@/data/variants.json";
-import { pokemon, type Variant, variantPath, speciesPath } from "@/lib/dex";
+import {
+  pokemon,
+  type Variant,
+  variantPath,
+  variantPixelPath,
+  speciesPath,
+} from "@/lib/dex";
 import { pageMeta, Breadcrumbs, Schema, base } from "@/lib/site";
 import { Card } from "pixel-retroui";
 import { ink, Badges, Pixel } from "@/lib/pixels";
@@ -24,7 +30,7 @@ export async function generateMetadata({
     `${item.zhName}（${item.name}）· 宝可梦变体图鉴`,
     `${item.baseName}的${item.group}（${item.name}）。查看普通与异色官方立绘，并返回${item.baseName}基础物种图鉴。`,
     variantPath(item),
-    item.image,
+    variantPixelPath(item),
     item.zhName,
   );
 }
@@ -52,7 +58,10 @@ export default async function VariantPage({
               "@type": "Thing",
               name: item.zhName,
               alternateName: item.name,
-              image: [base + item.image, base + item.shinyImage],
+              image: [
+                base + variantPixelPath(item),
+                base + variantPixelPath(item, true),
+              ],
               url,
             },
           },
@@ -70,8 +79,9 @@ export default async function VariantPage({
               width={475}
               height={475}
               preload
-              src={item.image}
+              src={variantPixelPath(item)}
               alt={item.zhName + " 官方立绘"}
+              className="pixel-art"
             />
             <figcaption>普通</figcaption>
           </figure>
@@ -79,8 +89,9 @@ export default async function VariantPage({
             <Image
               width={475}
               height={475}
-              src={item.shinyImage}
+              src={variantPixelPath(item, true)}
               alt={item.zhName + " 异色立绘"}
+              className="pixel-art"
             />
             <figcaption>异色</figcaption>
           </figure>

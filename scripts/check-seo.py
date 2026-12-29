@@ -12,6 +12,10 @@ items = json.loads((root / "src/data/pokemon.json").read_text())
 variants = json.loads((root / "src/data/variants.json").read_text())
 paths = {"/pokemon/" + p["slug"] + "/": p for p in items}
 variant_paths = {"/variants/form/" + v["slug"] + "/": v for v in variants}
+def species_pixel(p):
+    return "/pokemon-pixel/" + str(p["id"]) + ".svg"
+def variant_pixel(v, shiny=False):
+    return "/pokemon-pixel/forms/" + str(v["id"]) + ("-shiny" if shiny else "") + ".svg"
 types = {t for p in items for t in p["types"]}
 categories = {f"/type/{key}/" for key in types} | {f"/generation/{p['generation']}/" for p in items}
 def group_slug(group):
@@ -93,12 +97,13 @@ for path in sorted(expected):
     if path in paths:
         p = paths[path]
         assert p["zhName"] in meta["title"] and p["name"] in meta["title"], path
-        assert p["image"] in page.images and sitemap[site + path] == site + p["image"] == meta["og:image"], path
+        image = species_pixel(p)
+        assert image in page.images and sitemap[site + path] == site + image == meta["og:image"], path
         assert (f"/generation/{p['generation']}/", "") in page.anchors, path
         assert all((f"/type/{t}/", "") in page.anchors for t in p["types"]), path
     if path in variant_paths:
         v = variant_paths[path]
-        assert v["zhName"] in meta["title"] and v["image"] in page.images and v["shinyImage"] in page.images, path
+        assert v["zhName"] in meta["title"] and variant_pixel(v) in page.images and variant_pixel(v, True) in page.images, path
 
 for source, anchors in links.items():
     for dest, fragment in anchors:

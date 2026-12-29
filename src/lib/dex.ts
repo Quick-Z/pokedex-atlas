@@ -47,3 +47,7 @@ export const typePath = (key: string) => `/type/${key}/`;
 export const typeName = (key: string) => typeLabels[key] + "属性";
 export type Variant = (typeof import("@/data/variants.json"))[number];
 export const variantPath = (item: Variant) => `/variants/form/${item.slug}/`;
+export const pokemonPixelPath = (item: Pokemon) =>
+  `/pokemon-pixel/${item.id}.svg`;
+export const variantPixelPath = (item: Variant, shiny = false) =>
+  `/pokemon-pixel/forms/${item.id}${shiny ? "-shiny" : ""}.svg`;

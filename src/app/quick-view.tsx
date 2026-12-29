@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "pixel-retroui";
-import { type Pokemon, number, generations, generationPath, speciesPath } from "@/lib/dex";
+import { type Pokemon, number, generations, generationPath, speciesPath, pokemonPixelPath } from "@/lib/dex";
 import { Badges, Pixel, ink } from "@/lib/pixels";
 import { Favorite } from "@/lib/favorites";
 import profiles from "@/data/profiles.json";
@@ -18,7 +18,7 @@ export default function QuickView({ item, move }: {item:Pokemon;move?:(delta:num
       <div className={`stage type-${item.types[0]}`}>
         <span className="serial">{number(item.id)}</span>
         {move && <Button className="pixel-button square prev" borderColor={ink} onClick={()=>move(-1)} aria-label="上一只"><Pixel name="arrow"/></Button>}
-        <Image src={item.image} alt={item.zhName} width={475} height={475} loading="eager"/>
+        <Image src={pokemonPixelPath(item)} alt={item.zhName} width={475} height={475} loading="eager" className="pixel-art"/>
         {move && <Button className="pixel-button square next" borderColor={ink} onClick={()=>move(1)} aria-label="下一只"><Pixel name="arrow"/></Button>}
       </div>
       <div className="peek-name"><h3>{item.zhName} <small lang="en">{item.name}</small></h3>

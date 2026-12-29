@@ -8,7 +8,7 @@ import { Button, Card } from "pixel-retroui";
 import { Dialog } from "@/lib/dialog";
 import { useFavorites } from "@/lib/favorites";
 import { ink, Pixel, TypeMark } from "@/lib/pixels";
-import { generationPath, generations, number, pokemon, speciesPath, typeLabels, typePath, types } from "@/lib/dex";
+import { generationPath, generations, number, pokemon, pokemonPixelPath, speciesPath, typeLabels, typePath, types } from "@/lib/dex";
 
 export function Navigation(){
   const path=usePathname();
@@ -76,7 +76,7 @@ export function Navigation(){
           <Link onClick={close} className="pixel-link" href="/#dex" prefetch={false}>浏览全国图鉴 <Pixel name="arrow"/></Link></div>:
           <ul className="saved-list">{pokemon.filter(p=>favoriteSet.has(p.id)).map(item=>
             <li key={item.id}>
-              <Link prefetch={false} href={speciesPath(item)} onClick={close}><Image width={64} height={64} alt="" src={item.image}/>
+              <Link prefetch={false} href={speciesPath(item)} onClick={close}><Image width={64} height={64} alt="" src={pokemonPixelPath(item)} className="pixel-art"/>
               <span><small>{number(item.id)}</small>{item.zhName}</span></Link>
               <button aria-label={"取消收藏"+item.zhName} onClick={()=>toggleFavorite(item.id)}><Pixel name="heart" size={21}/></button>
             </li>

@@ -1043,3 +1043,7 @@ dialog.dialog[open] > .modal {
     animation: none;
   }
 }
+.pixel-art { image-rendering: pixelated; }
+.dex-card .pixel-art { transition: transform .16s steps(2,end), filter .16s steps(2,end); }
+.dex-card:hover .pixel-art { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 6px 0 #29204622); }
+.variant-visuals .pixel-art { image-rendering: pixelated; }

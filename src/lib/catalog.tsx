@@ -13,6 +13,7 @@ import {
   generationPath,
   speciesPath,
   number,
+  pokemonPixelPath,
 } from "./dex";
 import { base, Breadcrumbs, Schema, website } from "./site";
 import defense from "@/data/defense.json";
@@ -97,8 +98,9 @@ export function SpeciesList({ entries }: { entries: Pokemon[] }) {
                 <Image
                   width={112}
                   height={112}
-                  src={item.image}
+                  src={pokemonPixelPath(item)}
                   alt={item.zhName}
+                  className="pixel-art"
                 />
               </div>
               <span>

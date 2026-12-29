@@ -4,6 +4,12 @@
 /pokemon/*.webp
   Cache-Control: public, max-age=604800
 
+/pokemon-pixel/*.svg
+  Cache-Control: public, max-age=604800
+
+/pokemon-pixel/forms/*.svg
+  Cache-Control: public, max-age=604800
+
 /pokemon/*txt
   X-Robots-Tag: noindex
 

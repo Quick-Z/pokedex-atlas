@@ -1,5 +1,5 @@
-import {Card,ProgressBar} from "pixel-retroui";
-import {ink, Pixel, TypeMark} from "@/lib/pixels";
+import { Card, ProgressBar } from "pixel-retroui";
+import { ink, Pixel, TypeMark } from "@/lib/pixels";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +14,7 @@ import {
   typeLabels,
   typePath,
   types,
+  pokemonPixelPath,
 } from "@/lib/dex";
 import { base, Breadcrumbs, pageMeta, Schema, website } from "@/lib/site";
 import { Favorite } from "@/lib/favorites";
@@ -52,7 +53,7 @@ export async function generateMetadata({
     title,
     description,
     speciesPath(item),
-    item.image,
+    pokemonPixelPath(item),
     item.zhName + " " + item.name,
   );
 }
@@ -63,8 +64,16 @@ function Matchups({ item }: { item: Pokemon }) {
     factor: damage(item.types, type),
   }));
   return (
-    <Card bg="#fffefa" borderColor={ink} shadowColor={ink} className="panel data-block">
-      <h2><Pixel name="stone" />属性弱点与抗性</h2>
+    <Card
+      bg="#fffefa"
+      borderColor={ink}
+      shadowColor={ink}
+      className="panel data-block"
+    >
+      <h2>
+        <Pixel name="stone" />
+        属性弱点与抗性
+      </h2>
       {[[4, 2], [0.5, 0.25], [0]].map((group, i) => {
         const matches = factors
           .filter((f) => group.includes(f.factor))
@@ -81,7 +90,8 @@ function Matchups({ item }: { item: Pokemon }) {
                       href={typePath(type)}
                       className={`badge type-${type}`}
                     >
-                      <TypeMark type={type}/>{typeLabels[type]} ×{factor}
+                      <TypeMark type={type} />
+                      {typeLabels[type]} ×{factor}
                     </Link>
                   ))
                 : "无"}
@@ -131,7 +141,7 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
               name: item.zhName,
               alternateName: item.name,
               identifier: number(item.id),
-              image: base + item.image,
+              image: base + pokemonPixelPath(item),
               url,
               description,
             },
@@ -139,15 +149,20 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
         ]}
       />
       <article>
-        <Card className="panel entry-head" bg="#fffefa" borderColor={ink} shadowColor={ink}>
+        <Card
+          className="panel entry-head"
+          bg="#fffefa"
+          borderColor={ink}
+          shadowColor={ink}
+        >
           <div className={`entry-visual type-${item.types[0]}`}>
-
             <Image
               preload
               width={475}
               height={475}
-              src={item.image}
+              src={pokemonPixelPath(item)}
               alt={`${item.zhName} ${item.name} 官方立绘`}
+              className="pixel-art"
             />
           </div>
           <div className="entry-info">
@@ -169,7 +184,8 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
                   className={`badge type-${type}`}
                   key={type}
                 >
-                  <TypeMark type={type}/>{typeLabels[type]}属性
+                  <TypeMark type={type} />
+                  {typeLabels[type]}属性
                 </Link>
               ))}
             </div>
@@ -199,9 +215,15 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
           </div>
         </Card>
         <div className="battle">
-          <Card bg="#fffefa" borderColor={ink} shadowColor={ink} className="panel data-block">
+          <Card
+            bg="#fffefa"
+            borderColor={ink}
+            shadowColor={ink}
+            className="panel data-block"
+          >
             <h2>
-              <Pixel name="layers" />种族值 <span>合计 {total}</span>
+              <Pixel name="layers" />
+              种族值 <span>合计 {total}</span>
             </h2>
             {stats.map((name, index) => (
               <div className="stat-line" key={name}>
@@ -209,9 +231,20 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
                 <strong>{info.stats[index]}</strong>
                 <div className="stat-meter" aria-hidden="true">
                   <ProgressBar
-                    size="sm" className="meter" borderColor={ink}
-                    color={["#7bcf74","#ff875c","#ffdb58","#82b9ff","#ba92ee","#f77a9b"][index]}
-                    progress={info.stats[index] / 255 * 100}
+                    size="sm"
+                    className="meter"
+                    borderColor={ink}
+                    color={
+                      [
+                        "#7bcf74",
+                        "#ff875c",
+                        "#ffdb58",
+                        "#82b9ff",
+                        "#ba92ee",
+                        "#f77a9b",
+                      ][index]
+                    }
+                    progress={(info.stats[index] / 255) * 100}
                   />
                 </div>
               </div>
@@ -222,7 +255,10 @@ export default async function Page({ params }: PageProps<"/pokemon/[slug]">) {
         </div>
         {related.length > 0 && (
           <section className="related">
-            <h2><Pixel name="arrow"/>进化关系</h2>
+            <h2>
+              <Pixel name="arrow" />
+              进化关系
+            </h2>
             <p>
               {parent && `进化前为${parent.zhName}。`}
               {children.length > 0 &&

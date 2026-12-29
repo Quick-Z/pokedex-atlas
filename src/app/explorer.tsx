@@ -20,6 +20,7 @@ import {
   speciesPath,
   generationPath,
   typePath,
+  pokemonPixelPath,
 } from "@/lib/dex";
 import { useFavorites } from "@/lib/favorites";
 import { Badges, Pixel, TypeMark, ink } from "@/lib/pixels";
@@ -102,8 +103,8 @@ function Entry({
             <Image
               width={475}
               height={475}
-              className="artwork"
-              src={item.image}
+              className="artwork pixel-art"
+              src={pokemonPixelPath(item)}
               alt={item.zhName + " " + item.name}
             />
           </button>

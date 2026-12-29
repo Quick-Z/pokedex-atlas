@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Card } from "pixel-retroui";
-import { pokemon, variantPath, type Variant } from "./dex";
+import { pokemon, variantPath, variantPixelPath, type Variant } from "./dex";
 import { ink, Pixel } from "./pixels";
 import variants from "@/data/variants.json";
 
@@ -56,8 +56,9 @@ export function VariantList({ entries }: { entries: Variant[] }) {
                 <Image
                   width={112}
                   height={112}
-                  src={item.image}
+                  src={variantPixelPath(item)}
                   alt={item.zhName}
+                  className="pixel-art"
                 />
               </div>
               <span>

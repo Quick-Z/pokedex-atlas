@@ -16,7 +16,9 @@ export function pageMeta(
   const dimensions =
     image === "/atlas.png"
       ? { width: 1200, height: 630, type: "image/png" }
-      : { width: 475, height: 475, type: "image/webp" };
+        : image.endsWith(".svg")
+          ? { width: 475, height: 475, type: "image/svg+xml" }
+          : { width: 475, height: 475, type: "image/webp" };
   const fullTitle = title + " | " + brand;
   return {
     title: fullTitle,

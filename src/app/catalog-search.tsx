@@ -9,6 +9,8 @@ import {
   type Variant,
   speciesPath,
   variantPath,
+  pokemonPixelPath,
+  variantPixelPath,
 } from "@/lib/dex";
 import { ink, Pixel, TypeMark } from "@/lib/pixels";
 import { typeLabels } from "@/lib/dex";
@@ -19,6 +21,9 @@ const isVariant = (item: Entry): item is Variant => "baseId" in item;
 
 function entryPath(item: Entry) {
   return isVariant(item) ? variantPath(item) : speciesPath(item);
+}
+function entryImage(item: Entry) {
+  return isVariant(item) ? variantPixelPath(item) : pokemonPixelPath(item);
 }
 function searchText(item: Entry) {
   return [
@@ -107,8 +112,9 @@ export default function CatalogSearch({ entries, kind }: Props) {
                     <Image
                       width={112}
                       height={112}
-                      src={item.image}
+                      src={entryImage(item)}
                       alt={item.zhName}
+                      className="pixel-art"
                     />
                   </div>
                   <span>
