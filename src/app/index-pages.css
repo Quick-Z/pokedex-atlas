@@ -1054,3 +1054,119 @@ dialog.dialog[open] > .modal {
 .dex-card .pixel-art { transition: transform .16s steps(2,end), filter .16s steps(2,end); }
 .dex-card:hover .pixel-art { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 6px 0 #29204622); }
 .variant-visuals .pixel-art { image-rendering: pixelated; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #f0effa;
+    --red: #ff7c86;
+    --cream: #181a27;
+    --muted: #b7b6c8;
+    --yellow: #e0b83f;
+    --paper-line: #ffffff0d;
+  }
+  body {
+    background-color: #0e0f17;
+    color: var(--ink);
+  }
+  body .panel,
+  body .pixel-button,
+  body .dex-input {
+    --card-custom-bg: #191b29 !important;
+    --card-custom-border: #f0effa !important;
+    --card-custom-shadow: #05060b !important;
+    --button-custom-bg: #242638 !important;
+    --button-custom-border: #f0effa !important;
+    --button-custom-shadow: #05060b !important;
+    --input-custom-bg: #1b1d2b !important;
+    --input-custom-text: #f0effa !important;
+    --input-custom-border: #f0effa !important;
+    --input-custom-shadow: #05060b !important;
+    border-image-source: none !important;
+    border-style: solid !important;
+    border-color: var(--ink) !important;
+  }
+  body .panel.hero { --card-custom-bg: #162031 !important; }
+  body .panel.modal { --card-custom-bg: #151722 !important; }
+  body .pixel-button.random {
+    --button-custom-bg: #6f5920 !important;
+    --button-custom-shadow: #17131c !important;
+  }
+  .mast,
+  footer { background: #151621; border-color: var(--ink); }
+  .nav-drop { background: #191b29 !important; }
+  .nav-drop a { background: #292b3b; }
+  .nav-drop a.nav-home,
+  .pixel-link { background: #d2aa38; color: #17151e; }
+  .chooser,
+  .sort,
+  .view-toggle {
+    background: #1b1d2b;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .chooser select,
+  .sort select,
+  .dex-input input,
+  input,
+  select {
+    color: var(--ink);
+    background-color: #1b1d2b;
+  }
+  .dex-input input::placeholder { color: #a6a4b8; }
+  .search-field kbd {
+    background: #27293a;
+    border-color: #77758b;
+    color: #dedbea;
+  }
+  .count {
+    background: #292b3b;
+    border-color: #8c8a9e;
+    color: #e5e2f0;
+  }
+  .stage,
+  .entry-visual,
+  .mini-art {
+    background-color: color-mix(in srgb, var(--tint, #2b2d3d) 28%, #11131d);
+    --dot: #ffffff18;
+  }
+  .badge { color: #161621; border-color: #f0effa; }
+  .names [lang],
+  .mini-card [lang],
+  .load span,
+  .empty p,
+  .saved-empty p,
+  .peek-name small,
+  .peek dt,
+  .variant-summary > p,
+  .directory-copy,
+  .foot-row,
+  .entry-id { color: var(--muted); }
+  .saved-button b { border-color: #4a4b5d; }
+  .variant-visuals figure { background: #202232; }
+  .variant-visuals figure:first-child {
+    background: color-mix(in srgb, var(--tint, #dff3d9) 28%, #141620);
+  }
+  .peek dl,
+  .saved-list li,
+  .catalog-search-meta,
+  .variant-facts dl { border-color: #555669; }
+  dialog.dialog::backdrop { background: #03040bcc; }
+  .view-toggle button[aria-pressed="true"] {
+    background: #6f5920;
+    color: #fff8d7;
+  }
+  .pixel-button:focus-visible,
+  .chooser:focus-within,
+  .dex-input:focus-within {
+    box-shadow: 0 0 0 3px #7f9dff, 3px 3px 0 #05060b;
+  }
+
+  /* Keep sprite colors untouched in dark mode. */
+  img.pixel-art,
+  .pixel-art,
+  .friend img {
+    forced-color-adjust: none;
+    filter: none !important;
+  }
+}
