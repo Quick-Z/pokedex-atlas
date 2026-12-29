@@ -203,7 +203,7 @@ body .panel.modal{padding:20px 24px 26px;max-height:calc(100dvh - 44px - env(saf
 .saved-list a {font-weight:700;flex-grow:1;justify-content:start}
 .saved-list small {display:block;font:17px var(--pixel);color:var(--muted)}
 .peek .stage {height:min(33dvh,240px);display:grid;place-items:center;border:3px solid var(--ink)}
-.peek .stage img {height:min(29dvh,213px);max-width:74%;width:auto;object-fit:contain;filter:drop-shadow(0 5px 0 #17163114)}
+.peek .stage img {height:min(28dvh,192px);max-width:74%;width:auto;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 5px 0 #17163114)}
 .peek .prev,.peek .next{position:absolute;top:46%;z-index:2}
 .peek .prev {left:14px}.peek .next {right:14px}.prev svg {transform:rotate(180deg)}
 .peek-name {margin-top:15px;flex-wrap:wrap}

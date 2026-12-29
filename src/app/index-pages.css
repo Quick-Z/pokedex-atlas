@@ -171,6 +171,8 @@ body .entry-head.panel {
 .entry-visual img {
   width: min(87%, 354px);
   height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
   filter: drop-shadow(0 7px 0 #2b21401c);
 }
 .entry-info {
@@ -703,7 +705,8 @@ body .data-block.panel {
   width: 100%;
   height: auto;
   object-fit: contain;
-  image-rendering: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 .variant-visuals figcaption {
   position: absolute;
@@ -1047,6 +1050,7 @@ dialog.dialog[open] > .modal {
   }
 }
 .pixel-art { image-rendering: pixelated; image-rendering: crisp-edges; }
+.preview img { image-rendering: pixelated; image-rendering: crisp-edges; }
 .dex-card .pixel-art { transition: transform .16s steps(2,end), filter .16s steps(2,end); }
 .dex-card:hover .pixel-art { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 6px 0 #29204622); }
 .variant-visuals .pixel-art { image-rendering: pixelated; }

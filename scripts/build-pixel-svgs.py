@@ -10,9 +10,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/pokemon-pixel"
 BASE = ROOT / "public/pokemon"
-GRID = 96
-VIEW = 96
-SPRITE_SIZE = 72
+GRID = 192
+VIEW = 192
+SPRITE_SIZE = 144
 PALETTE_SIZE = 16
 GSC_OUTLINE = (16, 16, 16)
 
@@ -94,7 +94,7 @@ def make_svg(source: Path, dest: Path, title: str, link: str, shiny: bool):
     paths = "".join(f'<path fill="{color}" d="{"".join(data)}"/>' for color, data in runs.items())
     title = esc(title)
     link = esc(link)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc" shape-rendering="crispEdges" data-pokemon-link="{link}" data-shiny="{'true' if shiny else 'false'}" data-pixel-style="gsc-banner">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title desc" shape-rendering="crispEdges" data-pokemon-link="{link}" data-shiny="{'true' if shiny else 'false'}" data-pixel-style="gsc-hd">
 <title id="title">{title}</title><desc id="desc">GBA 像素风宝可梦图像，点击查看图鉴档案。</desc>
 <style>
 .sprite{{transform-box:fill-box;transform-origin:center}}
