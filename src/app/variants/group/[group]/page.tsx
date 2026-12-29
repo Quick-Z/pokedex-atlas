@@ -5,8 +5,8 @@ import {
   variantGroups,
   variantGroupPath,
   variantGroupSlug,
-  VariantList,
 } from "@/lib/variants";
+import CatalogSearch from "@/app/catalog-search";
 const all = variants;
 function label(slug: string) {
   const g = variantGroups.find(
@@ -65,7 +65,7 @@ export default async function VariantGroupPage({
           </p>
         </div>
       </header>
-      <VariantList entries={e} />
+      <CatalogSearch entries={e} kind="variant" />
     </main>
   );
 }

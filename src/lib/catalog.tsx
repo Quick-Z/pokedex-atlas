@@ -1,5 +1,5 @@
-import {Card} from "pixel-retroui";
-import {ink, Pixel, TypeMark} from "./pixels";
+import { Card } from "pixel-retroui";
+import { ink, Pixel, TypeMark } from "./pixels";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,6 +16,7 @@ import {
 } from "./dex";
 import { base, Breadcrumbs, Schema, website } from "./site";
 import defense from "@/data/defense.json";
+import CatalogSearch from "@/app/catalog-search";
 
 const chart: Record<string, Record<string, number>> = defense;
 export function damage(types: string[], attack: string) {
@@ -26,7 +27,10 @@ export function Directory({ current }: { current?: string }) {
   return (
     <nav className="directory" aria-label="图鉴分类">
       <section id="generations">
-        <h2><Pixel name="layers"/>按世代浏览</h2>
+        <h2>
+          <Pixel name="layers" />
+          按世代浏览
+        </h2>
         <div>
           {generations.map(({ id, name, region }) => (
             <Link
@@ -42,7 +46,10 @@ export function Directory({ current }: { current?: string }) {
         </div>
       </section>
       <section id="types">
-        <h2><Pixel name="stone"/>按属性浏览</h2>
+        <h2>
+          <Pixel name="stone" />
+          按属性浏览
+        </h2>
         <div>
           {types.map((type) => (
             <Link
@@ -52,15 +59,23 @@ export function Directory({ current }: { current?: string }) {
               className={`type-${type}`}
               aria-current={current === typePath(type) ? "page" : undefined}
             >
-              <TypeMark type={type}/>{typeName(type)}
+              <TypeMark type={type} />
+              {typeName(type)}
             </Link>
           ))}
         </div>
       </section>
       <section id="variants">
-        <h2><Pixel name="star"/>变体图鉴</h2>
-        <p className="directory-copy">地区形态、Mega、超极巨化、帽子、伙伴、霸主、性别和特殊外观。</p>
-        <Link className="pixel-link" href="/variants/" prefetch={false}>查看 326 个变体</Link>
+        <h2>
+          <Pixel name="star" />
+          变体图鉴
+        </h2>
+        <p className="directory-copy">
+          地区形态、Mega、超极巨化、帽子、伙伴、霸主、性别和特殊外观。
+        </p>
+        <Link className="pixel-link" href="/variants/" prefetch={false}>
+          查看 326 个变体
+        </Link>
       </section>
     </nav>
   );
@@ -72,13 +87,25 @@ export function SpeciesList({ entries }: { entries: Pokemon[] }) {
       {entries.map((item) => (
         <li key={item.id}>
           <Link href={speciesPath(item)} prefetch={false}>
-          <Card className={`panel mini-card type-${item.types[0]}`} bg="#fffefa" borderColor={ink} shadowColor={ink}>
-            <div className="mini-art"><Image width={112} height={112} src={item.image} alt={item.zhName} /></div>
-            <span>
-              <small>{number(item.id)}</small>
-              <strong>{item.zhName}</strong>
-              <span lang="en">{item.name}</span>
-            </span>
+            <Card
+              className={`panel mini-card type-${item.types[0]}`}
+              bg="#fffefa"
+              borderColor={ink}
+              shadowColor={ink}
+            >
+              <div className="mini-art">
+                <Image
+                  width={112}
+                  height={112}
+                  src={item.image}
+                  alt={item.zhName}
+                />
+              </div>
+              <span>
+                <small>{number(item.id)}</small>
+                <strong>{item.zhName}</strong>
+                <span lang="en">{item.name}</span>
+              </span>
             </Card>
           </Link>
         </li>
@@ -158,10 +185,10 @@ export function Catalog({
           <p>{description}</p>
         </div>
         <Link prefetch={false} href="/#dex" className="pixel-link">
-          <Pixel name="search" size={16}/> 搜索全国图鉴
+          <Pixel name="search" size={16} /> 搜索全国图鉴
         </Link>
       </header>
-      <SpeciesList entries={entries} />
+      <CatalogSearch entries={entries} kind="species" />
       <Directory current={path} />
     </main>
   );

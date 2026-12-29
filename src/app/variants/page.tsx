@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import variants from "@/data/variants.json";
-import { variantGroups, variantGroupPath, VariantList } from "@/lib/variants";
+import { variantGroups, variantGroupPath } from "@/lib/variants";
+import CatalogSearch from "@/app/catalog-search";
 import { pageMeta, Breadcrumbs, Schema, base } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
@@ -53,7 +54,7 @@ export default function VariantsPage() {
           </Link>
         ))}
       </nav>
-      <VariantList entries={variants} />
+      <CatalogSearch entries={variants} kind="variant" />
     </main>
   );
 }
