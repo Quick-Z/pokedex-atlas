@@ -1127,10 +1127,36 @@ dialog.dialog[open] > .modal {
   .stage,
   .entry-visual,
   .mini-art {
-    background-color: color-mix(in srgb, var(--tint, #2b2d3d) 28%, #11131d);
+    background-color: var(--tint-dark, #202232);
     --dot: #ffffff18;
   }
-  .badge { color: #161621; border-color: #f0effa; }
+  .badge {
+    color: #161621;
+    border-color: #f0effa;
+    background: var(--chip-dark, var(--chip));
+  }
+  body .dex-card[class*="type-"],
+  body .mini-card[class*="type-"] {
+    --card-custom-bg: color-mix(in srgb, var(--tint-dark, #202232) 62%, #191b29) !important;
+  }
+  .type-normal { --tint-dark: #302f2a; --chip-dark: #8b835d; }
+  .type-fire { --tint-dark: #4a2825; --chip-dark: #c26c52; }
+  .type-water { --tint-dark: #203a50; --chip-dark: #5f9fca; }
+  .type-electric { --tint-dark: #4a4020; --chip-dark: #c4a83e; }
+  .type-grass { --tint-dark: #203c2b; --chip-dark: #63a66f; }
+  .type-ice { --tint-dark: #1f4146; --chip-dark: #5ba9ad; }
+  .type-fighting { --tint-dark: #4b2d2b; --chip-dark: #b76557; }
+  .type-poison { --tint-dark: #382942; --chip-dark: #a46cc1; }
+  .type-ground { --tint-dark: #4b3a25; --chip-dark: #b08758; }
+  .type-flying { --tint-dark: #2b3554; --chip-dark: #8197d1; }
+  .type-psychic { --tint-dark: #4b2b42; --chip-dark: #c679a2; }
+  .type-bug { --tint-dark: #38421e; --chip-dark: #9ab657; }
+  .type-rock { --tint-dark: #41372b; --chip-dark: #a78b61; }
+  .type-ghost { --tint-dark: #30294b; --chip-dark: #8d7bc6; }
+  .type-dragon { --tint-dark: #30306b; --chip-dark: #8a88df; }
+  .type-dark { --tint-dark: #302d33; --chip-dark: #9c8e9f; }
+  .type-steel { --tint-dark: #2d3a41; --chip-dark: #89a6b3; }
+  .type-fairy { --tint-dark: #4a3040; --chip-dark: #c78ba8; }
   .names [lang],
   .mini-card [lang],
   .load span,
