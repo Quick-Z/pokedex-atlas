@@ -57,6 +57,11 @@ export function Directory({ current }: { current?: string }) {
           ))}
         </div>
       </section>
+      <section id="variants">
+        <h2><Pixel name="star"/>变体图鉴</h2>
+        <p className="directory-copy">地区形态、Mega、超极巨化、帽子、伙伴、霸主、性别和特殊外观。</p>
+        <Link className="pixel-link" href="/variants/" prefetch={false}>查看 326 个变体</Link>
+      </section>
     </nav>
   );
 }

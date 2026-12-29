@@ -9,10 +9,15 @@ root = Path(__file__).resolve().parents[1]
 out = root / "out"
 site = "https://pokedexatlas.dpdns.org"
 items = json.loads((root / "src/data/pokemon.json").read_text())
+variants = json.loads((root / "src/data/variants.json").read_text())
 paths = {"/pokemon/" + p["slug"] + "/": p for p in items}
+variant_paths = {"/variants/form/" + v["slug"] + "/": v for v in variants}
 types = {t for p in items for t in p["types"]}
 categories = {f"/type/{key}/" for key in types} | {f"/generation/{p['generation']}/" for p in items}
-expected = set(paths) | categories | {"/"}
+def group_slug(group):
+    return {"Mega进化":"mega", "超极巨化":"gigantamax", "阿罗拉形态":"alola", "伽勒尔形态":"galar", "洗翠形态":"hisui", "帕底亚形态":"paldea", "霸主形态":"totem", "帽子形态":"cap", "伙伴形态":"starter", "华丽大赛形态":"contest", "性别形态":"gender", "特殊形态":"special", "原始形态":"origin"}[group]
+variant_categories = {"/variants/"} | {f"/variants/group/{group_slug(v['group'])}/" for v in variants}
+expected = set(paths) | set(variant_paths) | categories | variant_categories | {"/"}
 assert len(paths) == 1025 and len(categories) == 27
 assert f"Sitemap: {site}/sitemap.xml" in (out / "robots.txt").read_text()
 assert 'content="noindex"' in (out / "404.html").read_text()
@@ -83,7 +88,7 @@ for path in sorted(expected):
         assert (out / src.lstrip("/")).is_file(), (path, src)
     schemas = {obj["@type"] for obj in page.blocks}
     assert ("WebSite" if path == "/" else "BreadcrumbList") in schemas, path
-    assert ("WebPage" if path in paths else "CollectionPage") in schemas, path
+    assert ("WebPage" if path in paths or path in variant_paths else "CollectionPage") in schemas, path
     ids[path], links[path] = page.ids, page.anchors
     if path in paths:
         p = paths[path]
@@ -91,12 +96,18 @@ for path in sorted(expected):
         assert p["image"] in page.images and sitemap[site + path] == site + p["image"] == meta["og:image"], path
         assert (f"/generation/{p['generation']}/", "") in page.anchors, path
         assert all((f"/type/{t}/", "") in page.anchors for t in p["types"]), path
+    if path in variant_paths:
+        v = variant_paths[path]
+        assert v["zhName"] in meta["title"] and v["image"] in page.images and v["shinyImage"] in page.images, path
 
 for source, anchors in links.items():
     for dest, fragment in anchors:
         assert dest in expected and (not fragment or fragment in ids[dest]), (source, dest, fragment)
 assert categories <= {url for url, _ in links["/"]}
+assert "/variants/" in {url for url, _ in links["/"]}
 for path, p in paths.items():
     assert (path, "") in links[f"/generation/{p['generation']}/"], path
     assert all((path, "") in links[f"/type/{t}/"] for t in p["types"]), path
-print(f"SEO OK — {len(titles)} unique pages, {len(paths)} image entries, {sum(map(len, links.values()))} links. All pages within two clicks.")
+for path, v in variant_paths.items():
+    assert (path, "") in links["/variants/"], path
+print(f"SEO OK — {len(titles)} unique pages, {len(paths)} species, {len(variant_paths)} variants, {sum(map(len, links.values()))} links.")

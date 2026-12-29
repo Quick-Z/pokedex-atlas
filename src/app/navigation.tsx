@@ -51,6 +51,7 @@ export function Navigation(){
             </Link>
             <button aria-expanded={menu==="generations"} onClick={()=>open("generations")}>世代图鉴<Pixel name="down" size={13}/></button>
             <button aria-expanded={menu==="types"} onClick={()=>open("types")}>属性图鉴<Pixel name="down" size={13}/></button>
+            <Link onClick={close} href="/variants/" prefetch={false}>变体图鉴</Link>
           </div>
           <button className="menu-phone" aria-label="图鉴导航" aria-expanded={menu==="mobile"} onClick={()=>open("mobile")}>
             <Pixel name={menu==="mobile"?"close":"menu"} size={22}/>
