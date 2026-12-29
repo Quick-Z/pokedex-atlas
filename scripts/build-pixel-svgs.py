@@ -10,11 +10,11 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/pokemon-pixel"
 BASE = ROOT / "public/pokemon"
-GRID = 56
-VIEW = 56
-SPRITE_SIZE = 48
-PALETTE_SIZE = 8
-GSC_OUTLINE = (24, 24, 40)
+GRID = 96
+VIEW = 96
+SPRITE_SIZE = 72
+PALETTE_SIZE = 16
+GSC_OUTLINE = (16, 16, 16)
 
 
 def esc(value):
@@ -22,8 +22,8 @@ def esc(value):
 
 
 def hex_color(rgb):
-    # GBC uses 5-bit channels. Rounding to 16 keeps the sprite palette compact.
-    return "#" + "".join(f"{max(0, min(255, round(channel / 16) * 16)):02x}" for channel in rgb)
+    # Keep the saturated, limited palette used by the homepage banner sprites.
+    return "#" + "".join(f"{max(0, min(255, round(channel / 8) * 8)):02x}" for channel in rgb)
 
 
 def darken(rgb):
@@ -94,7 +94,7 @@ def make_svg(source: Path, dest: Path, title: str, link: str, shiny: bool):
     paths = "".join(f'<path fill="{color}" d="{"".join(data)}"/>' for color, data in runs.items())
     title = esc(title)
     link = esc(link)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" role="img" aria-labelledby="title desc" shape-rendering="crispEdges" data-pokemon-link="{link}" data-shiny="{'true' if shiny else 'false'}" data-pixel-style="gsc">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc" shape-rendering="crispEdges" data-pokemon-link="{link}" data-shiny="{'true' if shiny else 'false'}" data-pixel-style="gsc-banner">
 <title id="title">{title}</title><desc id="desc">GBA 像素风宝可梦图像，点击查看图鉴档案。</desc>
 <style>
 .sprite{{transform-box:fill-box;transform-origin:center}}
