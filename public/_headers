@@ -1,0 +1,32 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pokemon/*.webp
+  Cache-Control: public, max-age=604800
+
+/pokemon/*txt
+  X-Robots-Tag: noindex
+
+/type/*txt
+  X-Robots-Tag: noindex
+
+/generation/*txt
+  X-Robots-Tag: noindex
+
+/index.txt
+  X-Robots-Tag: noindex
+
+/__next.*
+  X-Robots-Tag: noindex
+
+/_not-found/*
+  X-Robots-Tag: noindex
+
+/robots.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=300, must-revalidate
+
+https://pokedex-atlas.421321327.workers.dev/*
+  X-Robots-Tag: noindex
